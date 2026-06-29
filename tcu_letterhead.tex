@@ -1,0 +1,63 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,top=1.35in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{lipsum}
+
+\definecolor{TCUPurple}{RGB}{76,25,121}
+\pagestyle{empty}
+
+% ---- Letterhead assets ----
+\newcommand{\TCULogoFile}{tcu_logo_extracted.eps}
+
+\newcommand{\TCULogoX}{156.000pt}
+\newcommand{\TCULogoY}{718.451pt}
+\newcommand{\TCULogoW}{299.993pt}
+\newcommand{\TCULogoH}{44.938pt}
+
+\newcommand{\TCUFooterX}{0pt}
+\newcommand{\TCUFooterY}{28.920pt}
+
+\newcommand{\TCUFooterText}{%
+  {\color{TCUPurple}%
+    \IfFontExistsTF{Agency FB}{\fontspec{Agency FB}}{\sffamily}%
+    \fontsize{9.1}{10.5}\selectfont
+    Texas Christian University~ \textbullet\ ~TCU Box 298960~ \textbullet\ ~Fort Worth, Texas 76129~ \textbullet\ ~817-257-7727%
+  }%
+}
+
+% ---- Apply letterhead to every page ----
+\AddToShipoutPictureFG{%
+  \put(\LenToUnit{\TCULogoX},\LenToUnit{\TCULogoY}){%
+    \includegraphics[width=\TCULogoW,height=\TCULogoH]{\TCULogoFile}%
+  }%
+  \put(\LenToUnit{\TCUFooterX},\LenToUnit{\TCUFooterY}){%
+    \makebox[\paperwidth][c]{\TCUFooterText}%
+  }%
+}
+
+\begin{document}
+
+\noindent{\Large Your Letter Title Here}
+
+\vspace{0.25in}
+\noindent Date: \today
+
+\vspace{0.2in}
+\noindent Dear <Recipient Name>,
+
+\vspace{0.15in}
+\noindent Your letter body starts here.
+
+\lipsum[2-4]
+
+\vspace{0.15in}
+\noindent Sincerely,\\
+<Your Name>\\
+<Your Title>\\
+Texas Christian University
+
+\end{document}

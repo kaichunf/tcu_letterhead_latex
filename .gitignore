@@ -24,6 +24,7 @@
 *.synctex.gz
 *.toc
 *.xdv
+!tcu_logo_extracted.pdf
 
 # Latexmk cache
 .latexmk/

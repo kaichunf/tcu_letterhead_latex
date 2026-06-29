@@ -4,14 +4,20 @@
 \usepackage{graphicx}
 \usepackage{eso-pic}
 \usepackage{xcolor}
-\usepackage{fontspec}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage{lipsum}
 
 \definecolor{TCUPurple}{RGB}{76,25,121}
 \pagestyle{empty}
 
 % ---- Letterhead assets ----
-\newcommand{\TCULogoFile}{tcu_logo_extracted.eps}
+\newcommand{\TCULogoFile}{tcu_logo_extracted.pdf}
 
 \newcommand{\TCULogoX}{156.000pt}
 \newcommand{\TCULogoY}{718.451pt}
@@ -23,7 +29,11 @@
 
 \newcommand{\TCUFooterText}{%
   {\color{TCUPurple}%
-    \IfFontExistsTF{Agency FB}{\fontspec{Agency FB}}{\sffamily}%
+    \ifPDFTeX
+      \sffamily
+    \else
+      \IfFontExistsTF{Agency FB}{\fontspec{Agency FB}}{\sffamily}%
+    \fi
     \fontsize{9.1}{10.5}\selectfont
     Texas Christian University~ \textbullet\ ~TCU Box 298960~ \textbullet\ ~Fort Worth, Texas 76129~ \textbullet\ ~817-257-7727%
   }%
@@ -52,7 +62,7 @@
 \vspace{0.15in}
 \noindent Your letter body starts here.
 
-\lipsum[2-4]
+\lipsum[2-3]
 
 \vspace{0.15in}
 \noindent Sincerely,\\
